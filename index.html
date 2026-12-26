@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121831">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sternenkolonie">
+  <title>Sternenkolonie</title>
+  <meta name="claude:search" content="Sternenkolonie ist ein Incremental Idle Game. Man tippt auf einen Planeten, baut eine Weltraum-Kolonie aus, erforscht Technologien und gründet neue Kolonien für dauerhafte Boni.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="ore"><span id="ore">0</span> <small>Erz</small></div>
+      <div class="stats">
+        <span id="rate">0 pro Sek.</span>
+        <span class="fp"><span id="fp">0</span> Forschung</span>
+        <span class="core"><span id="cores">0</span> Kerne</span>
+      </div>
+    </header>
+
+    <section id="stage">
+      <canvas id="planet" role="button" tabindex="0" aria-label="Planet antippen, um Erz abzubauen"></canvas>
+      <div id="floats" aria-hidden="true"></div>
+      <button id="signal" hidden></button>
+      <div id="boosts" aria-live="polite"></div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <main id="panel"></main>
+
+    <nav id="tabs">
+      <button data-tab="build">Bauen</button>
+      <button data-tab="research">Forschung</button>
+      <button data-tab="cores">Kerne</button>
+      <button data-tab="ach">Erfolge</button>
+      <button data-tab="more">Mehr</button>
+    </nav>
+  </div>
+
+  <div id="modal" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+      <h2 id="mtitle"></h2>
+      <p id="mtext"></p>
+      <div class="actions">
+        <button id="mcancel">Abbrechen</button>
+        <button id="mok" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./logic.js"></script>
+  <script src="./ui.js"></script>
+</body>
+</html>
