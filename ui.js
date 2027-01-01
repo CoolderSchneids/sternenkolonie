@@ -429,6 +429,14 @@
   });
   document.querySelector('[data-tab="build"]').classList.add('on');
 
+  /* ---------- Kein Zoomen und Verschieben ---------- */
+  // iPhones beachten die Vorgaben im Viewport und CSS nicht immer, deshalb zusätzlich hier.
+  const block = (e) => { if (e.cancelable) e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'dblclick'].forEach((type) => document.addEventListener(type, block, { passive: false }));
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 1 || !e.target.closest('#panel, #modal')) block(e);
+  }, { passive: false });
+
   /* ---------- Start ---------- */
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
